@@ -1,0 +1,45 @@
+body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    margin: 1.5em;
+    color: #212529;
+}
+
+#dnsinfo {
+    border-collapse: collapse;
+}
+
+/* from client/src/styles/_components.scss */
+#dnsinfo td {
+    padding: 8px;
+}
+
+#dnsinfo td.dns-family {
+    padding-left: 2em;
+}
+
+#dnsinfo td.dns-top {
+    vertical-align: top;
+}
+
+/* stand-ins for the Bootstrap 5 background utilities used by the page */
+.bg-success,
+.bg-warning,
+.bg-danger {
+    padding: 0 0.3em;
+    border-radius: 0.2em;
+}
+
+.bg-success {
+    background-color: #198754;
+    color: #fff;
+}
+
+.bg-warning {
+    background-color: #ffc107;
+    color: #000;
+}
+
+.bg-danger {
+    background-color: #dc3545;
+    color: #fff;
+}

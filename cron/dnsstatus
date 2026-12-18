@@ -1,0 +1,4 @@
+# /etc/cron.d/dnsstatus: render the DNS status page every minute.
+# flock -n skips a run while the previous one is still going.
+# Add POOL_DOMAIN=... before the command to check another zone.
+* * * * * dnsstatus flock -n /tmp/dnsstatus.lock /opt/dnsstatus/bin/render.pl >/dev/null 2>>/var/log/dnsstatus/render.log

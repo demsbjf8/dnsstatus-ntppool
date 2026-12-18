@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="refresh" content="60">
+<title>DNS status – [% pool_domain | html %]</title>
+<link rel="stylesheet" href="dnsstatus.css">
+</head>
+<body>
+
+<h2>dns status – [% pool_domain | html %]</h2>
+
+<p>
+The DNS data was updated
+[% IF master %]
+<span class="[% master.age_css_class %]">[% master.age_text %] ago</span>
+[% ELSE %]
+<span class="bg-danger">never (no server answered)</span>
+[% END %]
+(current time: [% now.iso8601 %]Z).
+</p>
+
+<table id="dnsinfo">
+<tr>
+<td>
+<b>NS</b>
+</td>
+<td>
+<b>Lag</b>
+</td>
+</tr>
+
+[% FOR ns = servers %]
+<tr>
+<td class="dns-top">
+[% FOR n = ns.names %][% n | html %][% '<br>' UNLESS loop.last %][% END %]
+</td>
+<td class="dns-top">
+<span class="[% ns.lag_css_class %]">[% ns.lag_text %]</span>
+</td>
+</tr>
+[% FOR addr = ns.addresses %]
+<tr>
+<td class="dns-family dns-top">
+IPv[% addr.family %]
+</td>
+<td>
+[% FOR t = addr.transports %]<span class="[% t.css_class %]">[% t.name %]: [% t.text | html %]</span> [% END %]<br>
+[% IF addr.status %]
+[% addr.status.id | html %], [% addr.status.v | html %]<br>
+uptime: [% addr.status.up_text | html %]<br>
+[% ELSIF !addr.serial %]
+<span class="bg-danger">No response</span>
+[% END %]
+</td>
+</tr>
+[% END %]
+[% END %]
+</table>
+
+</body>
+</html>
